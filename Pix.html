@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar com PIX - [Seu Nome/Projeto]</title>
+    
+    <style>
+        :root {
+            /* Cores */
+            --cor-primaria: #6A1B9A; /* Roxo vibrante */
+            --cor-fundo: #f4f7f6;
+            --cor-texto: #333;
+            --cor-destaque: #00e676; /* Verde do PIX */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--cor-primaria);
+            margin-bottom: 5px;
+            font-size: 1.8em;
+        }
+
+        p {
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+
+        /* Estilo do QR Code */
+        .qr-code-box {
+            border: 5px solid var(--cor-destaque);
+            padding: 15px;
+            display: inline-block;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .qr-code-box img {
+            width: 250px; /* Tamanho do QR Code */
+            height: 250px;
+            display: block;
+        }
+
+        /* Estilo do Pix Copia e Cola */
+        .copia-cola-area {
+            background-color: #e0f2f1; /* Fundo claro para destaque */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .copia-cola-input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9em;
+            overflow-x: auto; /* Para rolagem horizontal em telas menores */
+            white-space: nowrap; /* Impede a quebra de linha */
+            display: block;
+            margin: 10px auto;
+        }
+
+        .btn-copiar {
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-copiar:hover {
+            background-color: #4A148C; /* Roxo mais escuro no hover */
+        }
+        
+        .mensagem-sucesso {
+            color: var(--cor-destaque);
+            margin-top: 10px;
+            font-weight: bold;
+            display: none; /* Inicialmente escondida */
+        }
+
+        .rodape {
+            margin-top: 30px;
+            font-size: 0.85em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ Pagamento PIX</h1>
+        <p>Escaneie o código abaixo ou use o **Pix Copia e Cola** para finalizar.</p>
+
+        <div class="qr-code-box">
+            <img src="qrcode-pix.png" alt="QR Code Pix" />
+        </div>
+
+        <div class="copia-cola-area">
+            <label for="pix-codigo">Ou use a Chave aleatoria:</label>
+            <input type="text" id="pix-codigo" class="copia-cola-input" 
+                   value="1c21edfc-ae26-4877-bbdf-b9477294f2b2" 
+                   readonly>
+            
+            <button class="btn-copiar" onclick="copiarPix()">Copiar Código</button>
+            <div class="mensagem-sucesso" id="mensagem-sucesso">✅ Código Copiado!</div>
+        </div>
+
+        <div class="rodape">
+            Obrigado pelo seu pagamento/suporte!
+        </div>
+    </div>
+
+    <script>
+        function copiarPix() {
+            // Seleciona o campo de texto
+            var copyText = document.getElementById("pix-codigo");
+
+            // Seleciona o texto dentro do campo
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Para mobile
+
+            // Copia o texto para a área de transferência
+            document.execCommand("copy");
+
+            // Mostra a mensagem de sucesso
+            var mensagem = document.getElementById("mensagem-sucesso");
+            mensagem.style.display = "block";
+
+            // Esconde a mensagem depois de 3 segundos
+            setTimeout(function(){
+                mensagem.style.display = "none";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
